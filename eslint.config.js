@@ -1,32 +1,14 @@
-import js from "@eslint/js";
-import globals from "globals";
-import reactHooks from "eslint-plugin-react-hooks";
-import reactRefresh from "eslint-plugin-react-refresh";
-import tseslint from "typescript-eslint";
-import { globalIgnores } from "eslint/config";
-import eslintPluginPrettier from "eslint-plugin-prettier";
-import prettier from "eslint-config-prettier";
+import jsdoc from 'eslint-plugin-jsdoc';
 
-export default tseslint.config([
-  globalIgnores(["dist"]),
+export default [
   {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.recommended,
-      reactHooks.configs["recommended-latest"],
-      reactRefresh.configs.vite,
-      prettier,
-    ],
+    files: ['**/*.js'],
     plugins: {
-      prettier: eslintPluginPrettier,
-    },
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
+      jsdoc: jsdoc,
     },
     rules: {
-      "prettier/prettier": "error",
+      'jsdoc/require-description': 'error',
+      'jsdoc/check-values': 'error',
     },
   },
-]);
+];
